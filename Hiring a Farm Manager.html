@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm Manager Wanted – Yaoundé</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --earth: #F7F9F4;
+    --gold: #B8720A;
+    --leaf: #2A7A38;
+    --leaf-dark: #1F6B2E;
+    --text: #1A1A1A;
+    --text-mid: #2A2A2A;
+    --text-soft: #3A5C3A;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--earth);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(42,122,56,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(184,114,10,0.05) 0%, transparent 50%);
+  }
+
+  .wrapper { max-width: 780px; margin: 0 auto; padding: 24px 24px 80px; }
+
+  /* LANGUAGE TOGGLE */
+  .lang-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+  }
+
+  .lang-toggle {
+    display: flex;
+    background: #FFFFFF;
+    border: 2px solid rgba(42,122,56,0.3);
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .lang-btn {
+    padding: 8px 22px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: none;
+    background: transparent;
+    color: #5A8A5A;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--leaf);
+    color: #FFFFFF;
+    border-radius: 38px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 40px 0 36px;
+    border-bottom: 2px solid rgba(42,122,56,0.25);
+    margin-bottom: 36px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--leaf);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #1A2E10;
+    margin-bottom: 12px;
+  }
+
+  h1 span { color: var(--gold); }
+
+  .subtitle {
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .location-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(184,114,10,0.1);
+    border: 1px solid rgba(184,114,10,0.4);
+    color: #8A5200;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .location-tag::before { content: "📍"; font-size: 14px; }
+
+  /* HIGHLIGHTS */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .highlight-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(42,122,56,0.2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-radius: 8px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .highlight-card .icon { font-size: 26px; margin-bottom: 8px; }
+  .highlight-card .label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #4A7A4A; margin-bottom: 4px; font-weight: 700; }
+  .highlight-card .value { font-size: 15px; font-weight: 700; color: #1A2E10; }
+
+  /* SECTION */
+  .section { margin-bottom: 32px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--leaf-dark);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(42,122,56,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 20px;
+    background: var(--leaf);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+  ul li {
+    padding-left: 22px;
+    position: relative;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--leaf);
+    font-size: 13px;
+    top: 3px;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .two-col li { font-size: 15px; }
+
+  /* SALARY */
+  .salary-box {
+    background: linear-gradient(135deg, #E8F5E9, #FFF8E7);
+    border: 1px solid rgba(42,122,56,0.3);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .salary-box .icon { font-size: 32px; flex-shrink: 0; }
+  .salary-box .text strong { display: block; color: #1A2E10; font-size: 17px; font-weight: 700; }
+  .salary-box .text span { font-size: 14px; color: #3A6A3A; font-weight: 600; }
+
+  /* FORM */
+  .form-section {
+    background: #FFFFFF;
+    border: 1px solid rgba(42,122,56,0.2);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    border-radius: 12px;
+    padding: 36px 32px;
+  }
+
+  .form-title { font-family: 'Playfair Display', serif; font-size: 26px; color: #1A2E10; margin-bottom: 6px; }
+  .form-subtitle { font-size: 15px; color: var(--text-soft); font-weight: 500; margin-bottom: 24px; }
+
+  .form-group { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--leaf-dark);
+    margin-bottom: 7px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: #F7F9F4;
+    border: 1px solid rgba(42,122,56,0.25);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--leaf);
+    background: #FFFFFF;
+  }
+
+  input::placeholder, textarea::placeholder { color: rgba(26,26,26,0.35); }
+  select option { background: #FFFFFF; color: var(--text); }
+  textarea { resize: vertical; min-height: 100px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px;
+    background: var(--leaf);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.1s;
+  }
+
+  .submit-btn:hover { background: #1F6B2E; transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+
+  .whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 16px;
+    background: #25D366;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.1s;
+  }
+
+  .whatsapp-btn:hover { background: #1ebe59; transform: translateY(-1px); }
+
+  .or-divider {
+    text-align: center;
+    color: #4A7A4A;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 16px 0 4px;
+    position: relative;
+  }
+
+  .or-divider::before, .or-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 38%;
+    height: 1px;
+    background: rgba(42,122,56,0.2);
+  }
+
+  .or-divider::before { left: 0; }
+  .or-divider::after { right: 0; }
+
+  .privacy-note { text-align: center; font-size: 12px; color: #4A7A4A; margin-top: 14px; }
+
+  .success-msg { display: none; text-align: center; padding: 32px; }
+  .success-msg .icon { font-size: 48px; margin-bottom: 16px; }
+  .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--leaf-dark); margin-bottom: 8px; }
+  .success-msg p { color: var(--text-soft); font-size: 15px; }
+
+  .footer { text-align: center; margin-top: 48px; font-size: 12px; color: #7A9A7A; letter-spacing: 1px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .wrapper > * { animation: fadeUp 0.5s ease both; }
+  .wrapper > *:nth-child(1) { animation-delay: 0.05s; }
+  .wrapper > *:nth-child(2) { animation-delay: 0.1s; }
+  .wrapper > *:nth-child(3) { animation-delay: 0.15s; }
+  .wrapper > *:nth-child(4) { animation-delay: 0.2s; }
+  .wrapper > *:nth-child(5) { animation-delay: 0.25s; }
+
+  @media (max-width: 560px) {
+    .highlights { grid-template-columns: 1fr 1fr; }
+    .highlights .highlight-card:last-child { grid-column: span 2; }
+    .two-col { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-section { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- LANGUAGE TOGGLE -->
+  <div class="lang-bar">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+      <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">🇫🇷 Français</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge" data-en="Now Hiring" data-fr="Recrutement en Cours">Now Hiring</div>
+    <h1 data-en="Farm <span>Manager</span><br>Wanted" data-fr="Recherche <span>Gérant</span><br>de Ferme">Farm <span>Manager</span><br>Wanted</h1>
+    <div class="subtitle" data-en="Live-in Position · Mixed Farm" data-fr="Poste avec Logement · Ferme Mixte">Live-in Position · Mixed Farm</div>
+    <div class="location-tag" data-en="Outskirts of Yaoundé, Cameroon" data-fr="Périphérie de Yaoundé, Cameroun">Outskirts of Yaoundé, Cameroon</div>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <div class="highlights">
+    <div class="highlight-card">
+      <div class="icon">🏡</div>
+      <div class="label" data-en="Accommodation" data-fr="Logement">Accommodation</div>
+      <div class="value" data-en="Free On-Site" data-fr="Gratuit sur Place">Free On-Site</div>
+    </div>
+    <div class="highlight-card">
+      <div class="icon">💰</div>
+      <div class="label" data-en="Salary" data-fr="Salaire">Salary</div>
+      <div class="value" data-en="Competitive + Negotiable" data-fr="Compétitif + Négociable">Competitive + Negotiable</div>
+    </div>
+    <div class="highlight-card">
+      <div class="icon">🌿</div>
+      <div class="label" data-en="Farm Type" data-fr="Type de Ferme">Farm Type</div>
+      <div class="value" data-en="Mixed Agriculture" data-fr="Agriculture Mixte">Mixed Agriculture</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <div class="section-title" data-en="About the Role" data-fr="À Propos du Poste">About the Role</div>
+    <p id="about-text" style="font-size:16px;line-height:1.85;color:#2A2A2A;font-weight:400;">
+      A growing mixed farm on the outskirts of Yaoundé is seeking a <strong style="color:#1A2E10">serious, disciplined, and hardworking Farm Manager</strong> to oversee daily operations and support long-term agricultural development. Free on-site accommodation is provided — the ideal candidate must be willing to live permanently on the farm.
+    </p>
+  </div>
+
+  <!-- RESPONSIBILITIES -->
+  <div class="section">
+    <div class="section-title" data-en="Main Responsibilities" data-fr="Principales Responsabilités">Main Responsibilities</div>
+    <ul id="resp-list">
+      <li data-en="Supervise all farm activities and workers" data-fr="Superviser toutes les activités et les ouvriers de la ferme">Supervise all farm activities and workers</li>
+      <li data-en="Manage crop production and/or livestock activities" data-fr="Gérer la production agricole et/ou les activités d'élevage">Manage crop production and/or livestock activities</li>
+      <li data-en="Ensure proper use of farm inputs and equipment" data-fr="Assurer la bonne utilisation des intrants et équipements agricoles">Ensure proper use of farm inputs and equipment</li>
+      <li data-en="Monitor farm security and maintenance" data-fr="Surveiller la sécurité et l'entretien de la ferme">Monitor farm security and maintenance</li>
+      <li data-en="Keep simple records of expenses, harvests, and activities" data-fr="Tenir des registres simples des dépenses, récoltes et activités">Keep simple records of expenses, harvests, and activities</li>
+      <li data-en="Report regularly to farm owner/management" data-fr="Faire des rapports réguliers au propriétaire/à la direction">Report regularly to farm owner/management</li>
+      <li data-en="Support expansion and productivity improvement initiatives" data-fr="Soutenir les initiatives d'expansion et d'amélioration de la productivité">Support expansion and productivity improvement initiatives</li>
+    </ul>
+  </div>
+
+  <!-- REQUIREMENTS -->
+  <div class="section">
+    <div class="section-title" data-en="Requirements" data-fr="Exigences">Requirements</div>
+    <ul class="two-col" id="req-list">
+      <li data-en="Experience in farming or farm supervision" data-fr="Expérience en agriculture ou supervision agricole">Experience in farming or farm supervision</li>
+      <li data-en="Honest, responsible &amp; disciplined" data-fr="Honnête, responsable et discipliné">Honest, responsible &amp; disciplined</li>
+      <li data-en="Able to work independently" data-fr="Capable de travailler de manière autonome">Able to work independently</li>
+      <li data-en="Good organisational skills" data-fr="Bonnes capacités d'organisation">Good organisational skills</li>
+      <li data-en="Basic record-keeping ability" data-fr="Aptitude à tenir des registres de base">Basic record-keeping ability</li>
+      <li data-en="Comfortable living rurally" data-fr="À l'aise pour vivre en milieu rural">Comfortable living rurally</li>
+      <li data-en="French-speaking required" data-fr="Francophone obligatoire">French-speaking required</li>
+      <li data-en="Bilingual (FR/EN) is a plus" data-fr="Bilingue (FR/EN) est un atout">Bilingual (FR/EN) is a plus</li>
+    </ul>
+  </div>
+
+  <!-- PREFERRED -->
+  <div class="section">
+    <div class="section-title" data-en="Preferred Profile" data-fr="Profil Recherché">Preferred Profile</div>
+    <ul id="pref-list">
+      <li data-en="Experience managing farm workers" data-fr="Expérience dans la gestion d'ouvriers agricoles">Experience managing farm workers</li>
+      <li data-en="Knowledge of cocoa, plantain, pepper, vegetables, watermelon, or poultry/fish farming" data-fr="Connaissance du cacao, plantain, poivre, légumes, pastèque, ou de l'élevage de volaille/poisson">Knowledge of cocoa, plantain, pepper, vegetables, watermelon, or poultry/fish farming</li>
+      <li data-en="Motorcycle driving ability is a plus" data-fr="Savoir conduire une moto est un atout">Motorcycle driving ability is a plus</li>
+    </ul>
+  </div>
+
+  <!-- SALARY -->
+  <div class="salary-box">
+    <div class="icon">💼</div>
+    <div class="text">
+      <strong data-en="Competitive Salary — Negotiable Based on Experience" data-fr="Salaire Compétitif — Négociable Selon l'Expérience">Competitive Salary — Negotiable Based on Experience</strong>
+      <span data-en="Free on-site accommodation included · Live-in position" data-fr="Logement gratuit sur place inclus · Poste avec résidence">Free on-site accommodation included · Live-in position</span>
+    </div>
+  </div>
+
+  <!-- APPLICATION FORM -->
+  <div class="form-section" id="apply">
+    <div class="form-title" data-en="Apply Now" data-fr="Postuler Maintenant">Apply Now</div>
+    <div class="form-subtitle" data-en="Fill in the form below — your application will be sent directly to the farm owner." data-fr="Remplissez le formulaire ci-dessous — votre candidature sera envoyée directement au propriétaire de la ferme.">Fill in the form below — your application will be sent directly to the farm owner.</div>
+
+    <div id="applicationForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label data-en="Full Name *" data-fr="Nom Complet *">Full Name *</label>
+          <input type="text" id="name" data-placeholder-en="Your full name" data-placeholder-fr="Votre nom complet" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label data-en="Phone Number *" data-fr="Numéro de Téléphone *">Phone Number *</label>
+          <input type="tel" id="phone" placeholder="+237 6XX XXX XXX" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label data-en="Current Location *" data-fr="Localisation Actuelle *">Current Location *</label>
+          <input type="text" id="location" data-placeholder-en="City / Town / Village" data-placeholder-fr="Ville / Quartier / Village" placeholder="City / Town / Village" required>
+        </div>
+        <div class="form-group">
+          <label data-en="Years of Farming Experience *" data-fr="Années d'Expérience Agricole *">Years of Farming Experience *</label>
+          <select id="experience">
+            <option value="" data-en="Select range" data-fr="Choisir une durée">Select range</option>
+            <option value="Moins d'1 an" data-en="Less than 1 year" data-fr="Moins d'1 an">Less than 1 year</option>
+            <option value="1–2 ans" data-en="1–2 years" data-fr="1–2 ans">1–2 years</option>
+            <option value="3–5 ans" data-en="3–5 years" data-fr="3–5 ans">3–5 years</option>
+            <option value="6–10 ans" data-en="6–10 years" data-fr="6–10 ans">6–10 years</option>
+            <option value="Plus de 10 ans" data-en="More than 10 years" data-fr="Plus de 10 ans">More than 10 years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label data-en="Languages Spoken *" data-fr="Langues Parlées *">Languages Spoken *</label>
+        <input type="text" id="languages" data-placeholder-en="e.g. French, English, Ewondo…" data-placeholder-fr="ex. Français, Anglais, Ewondo…" placeholder="e.g. French, English, Ewondo…" required>
+      </div>
+
+      <div class="form-group">
+        <label data-en="Areas of Farming Expertise" data-fr="Domaines d'Expertise Agricole">Areas of Farming Expertise</label>
+        <input type="text" id="expertise" data-placeholder-en="e.g. Cocoa, Poultry, Vegetables, Fish farming…" data-placeholder-fr="ex. Cacao, Volaille, Légumes, Pisciculture…" placeholder="e.g. Cocoa, Poultry, Vegetables, Fish farming…">
+      </div>
+
+      <div class="form-group">
+        <label data-en="Brief Presentation / CV Summary *" data-fr="Brève Présentation / Résumé du CV *">Brief Presentation / CV Summary *</label>
+        <textarea id="cv" rows="5" data-placeholder-en="Describe your background, experience, and why you are the right candidate for this position…" data-placeholder-fr="Décrivez votre parcours, votre expérience et pourquoi vous êtes le bon candidat pour ce poste…" placeholder="Describe your background, experience, and why you are the right candidate for this position…" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label data-en="Email Address (optional)" data-fr="Adresse Email (optionnel)">Email Address (optional)</label>
+        <input type="email" id="email" data-placeholder-en="your@email.com" data-placeholder-fr="votre@email.com" placeholder="your@email.com">
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="submitApplication()" data-en="📩 Submit My Application" data-fr="📩 Envoyer Ma Candidature">📩 Submit My Application</button>
+      <div class="or-divider" data-en="or apply via" data-fr="ou postuler via">or apply via</div>
+      <a class="whatsapp-btn" id="wa-btn"
+        href="https://wa.me/17863286876?text=Hello%2C%20I%20am%20interested%20in%20the%20Farm%20Manager%20position%20in%20Yaound%C3%A9.%20Here%20are%20my%20details%3A%0A%0AName%3A%20%0APhone%3A%20%0ALocation%3A%20%0ALanguages%3A%20%0AYears%20of%20experience%3A%20%0AExpertise%3A%20%0A%0ABrief%20presentation%3A"
+        data-href-en="https://wa.me/17863286876?text=Hello%2C%20I%20am%20interested%20in%20the%20Farm%20Manager%20position%20in%20Yaound%C3%A9.%20Here%20are%20my%20details%3A%0A%0AName%3A%20%0APhone%3A%20%0ALocation%3A%20%0ALanguages%3A%20%0AYears%20of%20experience%3A%20%0AExpertise%3A%20%0A%0ABrief%20presentation%3A"
+        data-href-fr="https://wa.me/17863286876?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20poste%20de%20G%C3%A9rant%20de%20Ferme%20%C3%A0%20Yaound%C3%A9.%20Voici%20mes%20informations%20%3A%0A%0ANom%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0ALocalisation%20%3A%20%0ALangues%20parl%C3%A9es%20%3A%20%0AAnn%C3%A9es%20d%27exp%C3%A9rience%20%3A%20%0AExpertise%20%3A%20%0A%0APr%C3%A9sentation%20br%C3%A8ve%20%3A"
+        target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-en="WhatsApp Us to Apply" data-fr="Postuler via WhatsApp">WhatsApp Us to Apply</span>
+      </a>
+      <p class="privacy-note" data-en="Your information is sent directly to the farm owner and will be kept confidential." data-fr="Vos informations sont envoyées directement au propriétaire et resteront confidentielles.">Your information is sent directly to the farm owner and will be kept confidential.</p>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="icon">✅</div>
+      <h3 data-en="Application Sent!" data-fr="Candidature Envoyée !">Application Sent!</h3>
+      <p data-en="Thank you for applying. Your application has been sent directly to the farm owner.<br>You will be contacted if your profile matches our needs." data-fr="Merci pour votre candidature. Elle a été envoyée directement au propriétaire de la ferme.<br>Vous serez contacté(e) si votre profil correspond à nos besoins.">Thank you for applying. Your application has been sent directly to the farm owner.<br>You will be contacted if your profile matches our needs.</p>
+    </div>
+  </div>
+
+  <div class="footer" data-en="© 2026 · Farm Manager Recruitment · Yaoundé, Cameroon" data-fr="© 2026 · Recrutement Gérant de Ferme · Yaoundé, Cameroun">© 2026 · Farm Manager Recruitment · Yaoundé, Cameroon</div>
+</div>
+
+<script>
+const aboutEN = `A growing mixed farm on the outskirts of Yaoundé is seeking a <strong style="color:#1A2E10">serious, disciplined, and hardworking Farm Manager</strong> to oversee daily operations and support long-term agricultural development. Free on-site accommodation is provided — the ideal candidate must be willing to live permanently on the farm.`;
+const aboutFR = `Une ferme mixte en pleine croissance, située en périphérie de Yaoundé, recherche un <strong style="color:#1A2E10">Gérant de Ferme sérieux, discipliné et travailleur</strong> pour superviser les opérations quotidiennes et soutenir le développement agricole à long terme. Un logement gratuit sur place est fourni — le candidat idéal doit accepter de résider en permanence sur la ferme.`;
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+
+  // Toggle button styles
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+
+  // Update all data-en / data-fr text elements
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val !== null) {
+      // For h1 we use innerHTML to preserve span tags
+      if (el.tagName === 'H1' || el.tagName === 'BUTTON' || el.tagName === 'STRONG') {
+        el.innerHTML = val;
+      } else if (el.tagName === 'P' && el.id === '') {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    }
+  });
+
+  // About paragraph (has HTML inside)
+  document.getElementById('about-text').innerHTML = lang === 'fr' ? aboutFR : aboutEN;
+
+  // Placeholders
+  document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(el => {
+    el.placeholder = el.getAttribute('data-placeholder-' + lang);
+  });
+
+  // WhatsApp href
+  const waBtn = document.getElementById('wa-btn');
+  waBtn.href = waBtn.getAttribute('data-href-' + lang);
+
+  // Select options
+  document.querySelectorAll('select option[data-' + lang + ']').forEach(opt => {
+    opt.textContent = opt.getAttribute('data-' + lang);
+  });
+
+  // Submit button
+  const sbtn = document.getElementById('submit-btn');
+  sbtn.textContent = lang === 'fr' ? '📩 Envoyer Ma Candidature' : '📩 Submit My Application';
+
+  // Success message paragraph (has <br>)
+  const successP = document.querySelector('.success-msg p');
+  successP.innerHTML = successP.getAttribute('data-' + lang);
+}
+
+function submitApplication() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const location = document.getElementById('location').value.trim();
+  const experience = document.getElementById('experience').value;
+  const languages = document.getElementById('languages').value.trim();
+  const expertise = document.getElementById('expertise').value.trim();
+  const cv = document.getElementById('cv').value.trim();
+  const email = document.getElementById('email').value.trim();
+
+  const msg = currentLang === 'fr'
+    ? 'Veuillez remplir tous les champs obligatoires (marqués d\'un *).'
+    : 'Please fill in all required fields (marked with *).';
+
+  if (!name || !phone || !location || !experience || !languages || !cv) {
+    alert(msg);
+    return;
+  }
+
+  const isFr = currentLang === 'fr';
+  const subject = encodeURIComponent(isFr
+    ? 'Candidature Gérant de Ferme – ' + name
+    : 'Farm Manager Application – ' + name);
+
+  const body = encodeURIComponent(
+    (isFr ? '🌿 CANDIDATURE GÉRANT DE FERME\n' : '🌿 FARM MANAGER APPLICATION\n') +
+    '================================\n\n' +
+    (isFr ? 'Nom complet : ' : 'Full Name: ') + name + '\n' +
+    (isFr ? 'Téléphone : ' : 'Phone: ') + phone + '\n' +
+    (email ? (isFr ? 'Email : ' : 'Email: ') + email + '\n' : '') +
+    (isFr ? 'Localisation : ' : 'Current Location: ') + location + '\n' +
+    (isFr ? 'Langues parlées : ' : 'Languages Spoken: ') + languages + '\n' +
+    (isFr ? 'Années d\'expérience : ' : 'Years of Experience: ') + experience + '\n' +
+    (isFr ? 'Expertise agricole : ' : 'Farming Expertise: ') + (expertise || (isFr ? 'Non précisé' : 'Not specified')) + '\n\n' +
+    (isFr ? 'PRÉSENTATION / RÉSUMÉ DU CV :\n' : 'PRESENTATION / CV SUMMARY:\n') +
+    '--------------------------------\n' +
+    cv + '\n\n================================\n' +
+    (isFr ? 'Candidature soumise via l\'annonce Gérant de Ferme' : 'Application submitted via Farm Manager Job Advert')
+  );
+
+  // ⚠️ REPLACE with your actual email address
+  const recipientEmail = 'YOUR_EMAIL@example.com';
+  window.location.href = 'mailto:' + recipientEmail + '?subject=' + subject + '&body=' + body;
+
+  document.getElementById('applicationForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+</script>
+</body>
+</html>
